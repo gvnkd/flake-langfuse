@@ -5,11 +5,9 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.11";
   };
 
-  outputs = { self, nixpkgs, ... }: let
-    nixosModule = { config, lib, pkgs, ... }@moduleArgs:
+  outputs = { self, nixpkgs, ... }: {
+    nixosModules.default = { config, lib, pkgs, ... }@moduleArgs:
       import ./nixos-module.nix moduleArgs;
-  in rec {
-    nixosModules.default = nixosModule;
-    nixosModule = nixosModule;
+    nixosModule = self.nixosModules.default;
   };
 }
